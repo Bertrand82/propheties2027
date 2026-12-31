@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Prophète 2027 — Le jeu de pronostics</title>
-<meta name="description" content="Pronostiquez les événements de 2027 : géopolitique, technologie, politique, économie, culture. À ouvrir le 31 décembre 2027." />
+<meta name="description" content="Pronostiquez les événements de 2027 : géopolitique, technologie, politique, économie, culture, climat. À ouvrir le 31 décembre 2027." />
 <script src="https://cdn.tailwindcss.com"></script>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -27,6 +27,7 @@ const CATEGORIES = [
   { id: "technologie", label: "Technologie", emoji: "🤖", color: "from-violet-500 to-purple-600" },
   { id: "politique", label: "Politique", emoji: "🏛️", color: "from-rose-500 to-red-600" },
   { id: "economie", label: "Économie & société", emoji: "💸", color: "from-emerald-500 to-teal-600" },
+  { id: "ecologie", label: "Écologie & climat", emoji: "🌱", color: "from-green-500 to-emerald-600" },
   { id: "culture", label: "Culture & sciences", emoji: "🔭", color: "from-amber-500 to-orange-600" },
 ];
 
@@ -84,15 +85,7 @@ const QUESTIONS = [
       { id: "c", label: "Casse un chiffrement réel (moment « Quantum Apocalypse »)", pts: 120 },
     ],
   },
-  { id: "q6", cat: "technologie",
-    q: "Fin 2027, la sortie de Java la plus utilisée en production sera…",
-    options: [
-      { id: "a", label: "Java 21 (LTS) domine toujours", pts: 30 },
-      { id: "b", label: "Java 25 (LTS) devient majoritaire dans les nouveaux projets", pts: 45 },
-      { id: "c", label: "Kotlin dépasse Java sur la JVM", pts: 90 },
-    ],
-  },
-  { id: "q7", cat: "politique",
+  { id: "q6", cat: "politique",
     q: "Élection présidentielle française : qui sera élu ?",
     options: [
       { id: "a", label: "Un candidat de gauche / union de gauche", pts: 45 },
@@ -101,7 +94,7 @@ const QUESTIONS = [
       { id: "d", label: "Scrutin annulé / report impossible : incident inédit", pts: 150 },
     ],
   },
-  { id: "q8", cat: "politique",
+  { id: "q7", cat: "politique",
     q: "Trump fin 2027 : quel scénario ?",
     options: [
       { id: "a", label: "Toujours président : ni destitué, ni en prison", pts: 30 },
@@ -110,7 +103,7 @@ const QUESTIONS = [
       { id: "d", label: "Les deux : destitué et en prison", pts: 150 },
     ],
   },
-  { id: "q9", cat: "politique",
+  { id: "q8", cat: "politique",
     q: "L'UE en 2027 : son plus grand chantier avancé sera…",
     options: [
       { id: "a", label: "Défense commune (budget ou commandement intégré)", pts: 45 },
@@ -119,7 +112,7 @@ const QUESTIONS = [
       { id: "d", label: "Paralysie : aucun chantier majeur n'avance", pts: 45 },
     ],
   },
-  { id: "q10", cat: "economie",
+  { id: "q9", cat: "economie",
     q: "Le prix du baril de pétrole fin 2027 ?",
     options: [
       { id: "a", label: "Moins de 60 $", pts: 45 },
@@ -127,7 +120,7 @@ const QUESTIONS = [
       { id: "c", label: "Au-dessus de 90 $", pts: 60 },
     ],
   },
-  { id: "q11", cat: "economie",
+  { id: "q10", cat: "economie",
     q: "Une récession mondiale sera officiellement déclarée en 2027 ?",
     options: [
       { id: "a", label: "Non, croissance molle mais pas de récession", pts: 35 },
@@ -135,40 +128,57 @@ const QUESTIONS = [
       { id: "c", label: "Krach boursier de plus de 30 % mais pas de récession", pts: 70 },
     ],
   },
+  { id: "q11", cat: "economie",
+    q: "Conséquence de l'IA sur l'emploi : le chômage en France fin 2027 ?",
+    options: [
+      { id: "a", label: "Stable ou en baisse : l'IA n'a pas d'effet visible", pts: 35 },
+      { id: "b", label: "Hausse modérée, partiellement attribuée à l'IA", pts: 50 },
+      { id: "c", label: "Hausse franche (au-dessus de 10 %) avec l'IA pointée du doigt", pts: 90 },
+    ],
+  },
   { id: "q12", cat: "economie",
-    q: "Le TJM moyen d'un freelance Java senior en France fin 2027 ?",
+    q: "Et la croissance française en 2027 ?",
     options: [
-      { id: "a", label: "Stable : entre 550 et 650 €", pts: 35 },
-      { id: "b", label: "En hausse : au-delà de 650 €", pts: 55 },
-      { id: "c", label: "En baisse : sous 550 € sous la pression de l'IA", pts: 60 },
+      { id: "a", label: "Récession (PIB en baisse)", pts: 55 },
+      { id: "b", label: "Croissance faible : 0 à 1 %", pts: 35 },
+      { id: "c", label: "Croissance correcte : 1 à 2 %", pts: 45 },
+      { id: "d", label: "Surprise au-dessus de 2 % (dividende de l'IA ?)", pts: 75 },
     ],
   },
-  { id: "q13", cat: "culture",
-    q: "Nobel de littérature 2027 : un auteur francophone ?",
+  { id: "q13", cat: "ecologie",
+    q: "2027 dans le classement des années les plus chaudes jamais mesurées ?",
     options: [
-      { id: "a", label: "Oui", pts: 45 },
-      { id: "b", label: "Non", pts: 30 },
+      { id: "a", label: "Nouveau record absolu de chaleur", pts: 55 },
+      { id: "b", label: "Dans le top 5, mais pas record", pts: 35 },
+      { id: "c", label: "Sortie du top 10 : nette accalmie", pts: 90 },
     ],
   },
-  { id: "q14", cat: "culture",
-    q: "Un pas de géant de la médecine en 2027 ?",
+  { id: "q14", cat: "ecologie",
+    q: "Quel phénomène météo improbable marquera 2027 ?",
     options: [
-      { id: "a", label: "Un premier médicament contre Alzheimer montrant un bénéfice clinique validé", pts: 45 },
-      { id: "b", label: "Une thérapie génique guérit une maladie commune (obésité, diabète…)", pts: 65 },
-      { id: "c", label: "Xénogreffe : une transplantation d'organe de porc réussie à grande échelle", pts: 70 },
-      { id: "d", label: "Aucune percée aussi marquante", pts: 35 },
+      { id: "a", label: "Canicule record en Europe (au-delà de 45 °C en France)", pts: 50 },
+      { id: "b", label: "Un cyclone frappe une zone inhabituelle (latitude inhabituelle ou pays rarement touché)", pts: 70 },
+      { id: "c", label: "Inondation centennale majeure en France", pts: 45 },
+      { id: "d", label: "Vague de froid ou neige exceptionnelle dans le Sud", pts: 65 },
     ],
   },
-  { id: "q15", cat: "culture",
-    q: "Le sport le plus marquant de 2027 ?",
+  { id: "q15", cat: "ecologie",
+    q: "La banquise arctique à la fin de l'été 2027 ?",
     options: [
-      { id: "a", label: "La France remporte la Coupe du monde de rugby", pts: 40 },
-      { id: "b", label: "Un record du monde emblématique tombe (100 m, marathon…)", pts: 50 },
-      { id: "c", label: "Scandale majeur (dopage, corruption) secoue une fédération mondiale", pts: 55 },
-      { id: "d", label: "Un exploit spatial ou océanique marque l'année", pts: 60 },
+      { id: "a", label: "Pas de record, fonte dans la moyenne récente", pts: 35 },
+      { id: "b", label: "Record de minimum battu", pts: 55 },
+      { id: "c", label: "Pôle Nord pratiquement libre de glace en septembre", pts: 150 },
     ],
   },
-  { id: "q16", cat: "technologie",
+  { id: "q16", cat: "ecologie",
+    q: "La COP 2027 aboutira-t-elle à un accord climatique majeur ?",
+    options: [
+      { id: "a", label: "Progrès modestes, comme d'habitude", pts: 35 },
+      { id: "b", label: "COP ratée : aucun accord", pts: 50 },
+      { id: "c", label: "Accord contraignant inédit (finance climat ou sortie des énergies fossiles)", pts: 85 },
+    ],
+  },
+  { id: "q17", cat: "technologie",
     q: "Fusion nucléaire : où en sera-t-on fin 2027 ?",
     options: [
       { id: "a", label: "Statu quo : pas de progrès décisif", pts: 35 },
@@ -177,7 +187,7 @@ const QUESTIONS = [
       { id: "d", label: "Premier raccordement d'un réacteur de fusion au réseau", pts: 150 },
     ],
   },
-  { id: "q17", cat: "technologie",
+  { id: "q18", cat: "technologie",
     q: "La voiture autonome en Europe en 2027 ?",
     options: [
       { id: "a", label: "Statu quo : essais et zones pilotes, rien de plus", pts: 30 },
@@ -186,7 +196,7 @@ const QUESTIONS = [
       { id: "d", label: "Interdiction ou fort freinage européen", pts: 55 },
     ],
   },
-  { id: "q18", cat: "technologie",
+  { id: "q19", cat: "technologie",
     q: "Les robots humanoïdes d'aide à la personne en 2027 ?",
     options: [
       { id: "a", label: "Vidéos spectaculaires, mais aucun dans les foyers", pts: 30 },
@@ -195,21 +205,29 @@ const QUESTIONS = [
       { id: "d", label: "Adoption réelle à la maison", pts: 150 },
     ],
   },
-  { id: "q19", cat: "economie",
-    q: "Conséquence de l'IA sur l'emploi : le chômage en France fin 2027 ?",
+  { id: "q20", cat: "culture",
+    q: "Nobel de littérature 2027 : un auteur francophone ?",
     options: [
-      { id: "a", label: "Stable ou en baisse : l'IA n'a pas d'effet visible", pts: 35 },
-      { id: "b", label: "Hausse modérée, partiellement attribuée à l'IA", pts: 50 },
-      { id: "c", label: "Hausse franche (au-dessus de 10 %) avec l'IA pointée du doigt", pts: 90 },
+      { id: "a", label: "Oui", pts: 45 },
+      { id: "b", label: "Non", pts: 30 },
     ],
   },
-  { id: "q20", cat: "economie",
-    q: "Et la croissance française en 2027 ?",
+  { id: "q21", cat: "culture",
+    q: "Un pas de géant de la médecine en 2027 ?",
     options: [
-      { id: "a", label: "Récession (PIB en baisse)", pts: 55 },
-      { id: "b", label: "Croissance faible : 0 à 1 %", pts: 35 },
-      { id: "c", label: "Croissance correcte : 1 à 2 %", pts: 45 },
-      { id: "d", label: "Surprise au-dessus de 2 % (dividende de l'IA ?)", pts: 75 },
+      { id: "a", label: "Un premier médicament contre Alzheimer montrant un bénéfice clinique validé", pts: 45 },
+      { id: "b", label: "Une thérapie génique guérit une maladie commune (obésité, diabète…)", pts: 65 },
+      { id: "c", label: "Xénogreffe : une transplantation d'organe de porc réussie à grande échelle", pts: 70 },
+      { id: "d", label: "Aucune percée aussi marquante", pts: 35 },
+    ],
+  },
+  { id: "q22", cat: "culture",
+    q: "Le sport le plus marquant de 2027 ?",
+    options: [
+      { id: "a", label: "La France remporte la Coupe du monde de rugby", pts: 40 },
+      { id: "b", label: "Un record du monde emblématique tombe (100 m, marathon…)", pts: 50 },
+      { id: "c", label: "Scandale majeur (dopage, corruption) secoue une fédération mondiale", pts: 55 },
+      { id: "d", label: "Un exploit spatial ou océanique marque l'année", pts: 60 },
     ],
   },
 ];
@@ -272,7 +290,7 @@ function Prophete2027() {
           <div className="bg-white/5 backdrop-blur rounded-2xl border border-white/10 p-6 space-y-4">
             <h2 className="font-bold text-xl">Règles du jeu</h2>
             <ul className="space-y-2 text-slate-300 text-sm leading-relaxed">
-              <li>🔮 {total} pronostics sur 2027 : géopolitique, technologie, politique, économie, culture.</li>
+              <li>🔮 {total} pronostics sur 2027 : géopolitique, technologie, politique, économie, écologie, culture.</li>
               <li>🎯 Chaque scénario a une valeur en points : plus il est improbable, plus il rapporte.</li>
               <li>💪 Engagez votre conviction : Sûr (×1), Confiant (×2), Téméraire (×3). Le multiplicateur s'applique aux points du scénario choisi.</li>
               <li>🏆 Fin 2027, on ouvre le bulletin : chaque prédiction réalisée marque ses points × conviction. Les prédictions ratées coûtent 10 points × conviction.</li>
