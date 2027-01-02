@@ -39,7 +39,7 @@ const CATEGORIES = [
   { id: "culture", label: "Culture & sciences", emoji: "🔭", color: "from-amber-500 to-orange-600" },
 ];
 
-const QUESTIONS = [ 
+const QUESTIONS = [
   { id: "q0", cat: "geopolitique",
     q: "Fin du conflit en Ukraine en 2027 ?",
     options: [
@@ -350,6 +350,17 @@ function Prophete2027() {
 
   if (phase === "jeu") {
     const catQs = QUESTIONS.filter((q) => q.cat === cat);
+
+    // Premier chapitre suivant (dans l'ordre, en bouclant) avec des pronostics non répondus
+    const nextCat = (() => {
+      const idx = CATEGORIES.findIndex((c) => c.id === cat);
+      for (let i = 1; i <= CATEGORIES.length; i++) {
+        const c = CATEGORIES[(idx + i) % CATEGORIES.length];
+        if (QUESTIONS.some((q) => q.cat === c.id && !answers[q.id])) return c;
+      }
+      return null;
+    })();
+
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-100 p-4 md:p-8">
         <div className="max-w-3xl mx-auto">
@@ -397,11 +408,13 @@ function Prophete2027() {
           </div>
 
           <button
-            onClick={() => setPhase("bilan")}
+            onClick={() => (nextCat ? setCat(nextCat.id) : setPhase("bilan"))}
             disabled={answered < total}
             className="mt-8 w-full py-4 rounded-xl font-bold text-lg bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-105 transition"
           >
-            {answered < total ? "Encore " + (total - answered) + " pronostic(s) à faire" : "Sceller mes prophéties 🔒"}
+            {nextCat
+              ? "Chapitre suivant : " + nextCat.emoji + " " + nextCat.label + " →"
+              : "Sceller mes prophéties 🔒"}
           </button>
         </div>
       </div>
